@@ -1,0 +1,19 @@
+services:
+  postgres:
+    environment:
+      - PGDATA=/var/lib/postgresql/data/pgdata
+      - POSTGRES_PASSWORD=${DB_PASS}
+      - POSTGRES_USER=${DB_USER}
+    image: postgres:latest
+    networks:
+      - backend
+    volumes:
+      - postgres:/var/lib/postgresql/data
+
+networks:
+  backend:
+    external: true
+
+volumes:
+  postgres:
+    external: true

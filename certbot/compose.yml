@@ -1,0 +1,12 @@
+services:
+  certbot:
+    image: certbot/certbot
+    networks:
+      - backend
+    volumes:
+      - /home/containers/docker/certbot/conf/etc/letsencrypt:/etc/letsencrypt
+      - /home/containers/docker/certbot/conf/var/www/certbot:/var/www/certbot
+
+networks:
+  backend:
+    external: true

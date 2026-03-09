@@ -1,0 +1,21 @@
+services:
+  odoo:
+    command: odoo -d ${DB_NAME} --db_user=${DB_USER} --db_password=${DB_PASS} --db_host=postgres
+    environment:
+      - HOST=postgres
+      - PASSWORD=${DB_PASS}
+      - USER=${DB_USER}
+    image: odoo:19.0-20251106
+    networks:
+      - backend
+    volumes:
+      - odoo:/var/lib/odoo
+      - /home/containers/docker/odoo/conf/etc/odoo:/etc/odoo
+
+networks:
+  backend:
+    external: true
+
+volumes:
+  odoo:
+    external: true

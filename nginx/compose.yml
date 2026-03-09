@@ -1,0 +1,16 @@
+services:
+  nginx:
+    image: nginx:latest
+    networks:
+      - backend
+    ports:
+      - 80:80
+      - 443:443
+    volumes:
+      - /home/containers/docker/certbot/conf/etc/letsencrypt:/etc/letsencrypt
+      - /home/containers/docker/certbot/conf/var/www/certbot:/var/www/certbot
+      - /home/containers/docker/nginx/conf/etc/nginx/conf.d:/etc/nginx/conf.d
+
+networks:
+  backend:
+    external: true
